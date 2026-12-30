@@ -18,10 +18,10 @@ export const ME = {
     ["Interactive Terminal Portfolio","React · TailWindCSS · HTML Canvas API"," Created a command-line-style  portfolio with Tab completion, command history and switchable themes. "],
   ],
   services: [
-  { name: "Application Development", detail: "Building applications and tools in Python, Java, C , C++ and JavaScript." },
+  { name: "Application Development", detail: "Building Web applications and tools in Python, Java, C , C++ and JavaScript." },
   { name: "Digital Footprint Analysis", detail: "Reviewing public information to spot privacy and security risks." },
   { name: "IoT Prototyping", detail: "IoT-based prototypes that solve real-time problems." },
-  { name: "Debugging and Optimisation", detail: "Finding and fixing bugs and improving code performance." },
+  { name: "Debugging and Optimisation", detail: "Finding & fixing bugs and improving code performance." },
   { name: "Personal Tutoring", detail: "One-on-one academic guidance to help learners understand material, build study habits and reach their goals." },
 ],
 
@@ -39,8 +39,8 @@ export const ME = {
   { title: "Ignite for Entrepreneurs - Venture", issuer: "Wadhwani Foundation, 2026", image: "/certificates/ww2.png" },
   { title: "Joy of Computing using Python ", issuer: "NPTEL Online Certification, 2026", image: "/certificates/py1.png" },
   { title: "Big Data Computing ", issuer: "NPTEL Online Certification, 2026", image: "/certificates/bd.png" },
-  { title: "AR & VR Workshop", issuer: "AR & VR R & D Center of JIT , 2026", image: "/certificates/arvr.jpeg" },
-  { title: "VAC on AR & VR ", issuer: "AR & VR R & D Center of JIT , 2026", image: "/certificates/arvr0.png" },
+  { title: "AR & VR Workshop", issuer: "AR & VR Research & Development  Center of JIT , 2026", image: "/certificates/arvr.jpeg" },
+  { title: "Value Added Course on AR & VR ", issuer: "AR & VR Research & Development Center of JIT , 2026", image: "/certificates/arvr0.png" },
 ],// add names here and the section appears
   
   links: {

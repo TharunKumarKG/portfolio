@@ -108,7 +108,7 @@ useEffect(() => {
           <h1 className="name pointer-events-none absolute inset-x-0 top-6 whitespace-nowrap text-center text-[9vw] font-black uppercase leading-none text-accent">
             {ME.name}
           </h1>
-          <img src="/portrait.webp" alt={`Portrait of ${ME.name}`} className="portrait relative mx-auto h-[68svh] w-full object-contain object-bottom" />
+          <img src="/icons/portrait.webp" alt={`Portrait of ${ME.name}`} className="portrait relative mx-auto h-[68svh] w-full object-contain object-bottom" />
           <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-bg via-bg/80 px-5 pb-8 pt-20 text-center" style={{ background: "linear-gradient(to top, var(--bg) 45%, transparent)" }}>
             <p className="mb-4 text-lg font-bold sm:text-2xl">{ME.role}</p>
             <a href="#projects" className="mr-3 inline-block rounded-full bg-accent px-6 py-3 font-bold text-bg">See my work</a>
@@ -156,11 +156,16 @@ useEffect(() => {
             {CODING.filter(([, url]) => url).map(([name, url, icon]) => (
             <a key={name} href={url} target="_blank" rel="noreferrer" className="card flex items-center gap-3">
               <img src={`${TAL}${icon}-color-tal-revivo.png`} alt="" width={48} height={48} className="rounded-lg bg-white p-1" />
-              <span className="font-bold">{name}</span>
             </a>
              ))}
+            <a key="credly" href="https://www.credly.com/users/tharun-kumar.80c92c5e/badges/credly" target="_blank" rel="noreferrer"  className="card flex items-center gap-3">
+              <img src="/icons/credly.png" width={48} height={48} className="rounded-lg bg-white p-1"  alt="credly" />  
+            </a>
+            <a key="Codekrack" href="https://www.codekrack.in/dashboard" target="_blank" rel="noreferrer"  className="card flex items-center gap-3">
+              <img src="/icons/Codekrack - Big.jpg" width={96} height={96} className="rounded-lg bg-white p-1"  alt="codekrack" />  
+            </a>
             <a key="Skillrack" href="https://www.skillrack.com/faces/resume.xhtml?id=562579&key=0675d5258ac9f4b98b7d23269b208c838880ac44" target="_blank" rel="noreferrer"  className="card flex items-center gap-3">
-              <img src="/skillrack.png" width={192} height={192} className="rounded-lg bg-white p-1"  alt="skillrack" />  
+              <img src="/icons/skillrack.png" width={192} height={192} className="rounded-lg bg-white p-1"  alt="skillrack" />  
             </a>
           </div>
         </Section>
@@ -197,7 +202,7 @@ useEffect(() => {
 
         <Section id="education" title="Education">
           <div className="card">
-          <img src="\college.png" alt="Jeppiaar Institute of Technology campus"
+          <img src="/icons/college.png" alt="Jeppiaar Institute of Technology campus"
             className="mb-4 h-56 w-full rounded-xl object-cover sm:h-72" loading="lazy" />
           <p className="text-sm text-hi">Expected May 2029</p>
           <h3 className="mt-1 text-xl font-bold">B.Tech in Information Technology</h3>
