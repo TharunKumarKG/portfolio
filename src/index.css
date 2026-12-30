@@ -1,0 +1,31 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html { scroll-behavior: smooth; }
+body { @apply bg-bg text-fg font-sans transition-colors; }
+.reveal { opacity: 0; transform: translateY(32px); transition: opacity .7s, transform .7s; }
+.reveal.show { opacity: 1; transform: none; }
+.card { @apply rounded-2xl border p-6; border-color: color-mix(in srgb, var(--dim) 35%, transparent); }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .reveal { opacity: 1; transform: none; transition: none; } }
+.tilt { transition: transform .15s ease-out; }
+.slide { opacity: 0; transition: transform .8s, opacity .8s; }
+.from-left { transform: translateX(-60px); }
+.from-right { transform: translateX(60px); }
+.slide.show { opacity: 1; transform: none; }
+main { overflow-x: clip; }
+.portrait { -webkit-mask-image: linear-gradient(to bottom, #000 80%, transparent); mask-image: linear-gradient(to bottom, #000 80%, transparent); animation: rise 1s ease-out; }
+.name { animation: rise .8s ease-out; }
+@keyframes rise { from { opacity: 0; transform: translateY(40px); } }
+@media (prefers-reduced-motion: reduce) { .slide { opacity: 1; transform: none; transition: none; } .portrait, .name { animation: none; } }
+
+.card {
+  border: 1px solid #222;
+  border-radius: 1rem;
+  box-shadow: none;
+}
+.card:hover {
+  border-color: var(--a);
+  box-shadow: 0 0 20px color-mix(in srgb, var(--a) 25%, transparent);
+}
+
