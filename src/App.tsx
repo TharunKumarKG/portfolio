@@ -62,7 +62,6 @@ const saved = (): Theme => {
 
 export default function App() {
   const [theme, setTheme] = useState<Theme>(saved);
-  const [rain, setRain] = useState(false);
 
   useEffect(() => {
     ["--bg", "--fg", "--dim", "--a", "--b"].forEach((name, i) =>
@@ -95,9 +94,7 @@ useEffect(() => {
         <nav className="flex flex-wrap gap-4 text-sm capitalize">
           {nav.map((n) => <a key={n} href={`#${n}`} className="hover:text-accent">{n}</a>)}
         </nav>
-        <button onClick={() => setRain(true)} className="rounded-md border border-accent px-3 py-1 text-sm">
-          Matrix
-        </button>
+
         <select aria-label="Theme" value={theme} onChange={(e) => setTheme(e.target.value as Theme)}
           className="rounded-md border border-accent bg-bg px-2 py-1 text-sm">
           {Object.keys(THEMES).map((t) => <option key={t}>{t}</option>)}
@@ -227,7 +224,7 @@ useEffect(() => {
 
       </main>
       <footer className="py-8 text-center text-sm text-dim">
-        {rain && <Matrix onClose={() => setRain(false)} />}
+        <Matrix theme={theme} />
         © {new Date().getFullYear()} {ME.name}
       <p className="text-center text-xs text-dim">
         <a href="https://icons8.com" target="_blank" rel="noreferrer" className="underline">Icons by Icons8</a>

@@ -1,15 +1,14 @@
 import { useEffect, useRef } from "react";
 
-export default function Matrix({ onClose }: { onClose: () => void }) {
+const CHARS = "アイウエオカキクケコサシスセソタチツテトナニヌネノハヒフヘホマミムメモヤユヨラリルレロワンABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789";
+
+export default function Matrix({ theme }: { theme: string }) {
   const ref = useRef<HTMLCanvasElement>(null);
 
   useEffect(() => {
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const canvas = ref.current!;
     const ctx = canvas.getContext("2d")!;
-    const styles = getComputedStyle(document.documentElement);
-    const bg = styles.getPropertyValue("--bg").trim();
-    const ink = styles.getPropertyValue("--a").trim();
-    const chars = "アイウエオカキクケコサシスセソABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789";
     let drops: number[] = [];
 
     const resize = () => {
@@ -20,27 +19,25 @@ export default function Matrix({ onClose }: { onClose: () => void }) {
     resize();
 
     const timer = setInterval(() => {
-      ctx.globalAlpha = 0.08;
-      ctx.fillStyle = bg;
+      const styles = getComputedStyle(document.documentElement);
+      // fade old letters to transparent
+      ctx.globalCompositeOperation = "destination-out";
+      ctx.fillStyle = "rgba(0, 0, 0, 0.08)";
       ctx.fillRect(0, 0, canvas.width, canvas.height);
-      ctx.globalAlpha = 1;
-      ctx.fillStyle = ink;
+      ctx.globalCompositeOperation = "source-over";
+      ctx.fillStyle = styles.getPropertyValue("--a").trim();
       ctx.font = "16px monospace";
       drops.forEach((y, i) => {
-        ctx.fillText(chars[Math.floor(Math.random() * chars.length)], i * 16, y * 16);
-        drops[i] = y * 16 > canvas.height && Math.random() > 0.975 ? 0 : y + 1;
+        ctx.fillText(CHARS[Math.floor(Math.random() * CHARS.length)], i * 16, y * 16);        drops[i] = y * 16 > canvas.height && Math.random() > 0.975 ? 0 : y + 1;
       });
-    }, 50);
+    }, 60);
 
-    const onKey = (e: KeyboardEvent) => e.key === "Escape" && onClose();
-    window.addEventListener("keydown", onKey);
     window.addEventListener("resize", resize);
     return () => {
       clearInterval(timer);
-      window.removeEventListener("keydown", onKey);
       window.removeEventListener("resize", resize);
     };
-  }, [onClose]);
+  }, [theme]);
 
-  return <canvas ref={ref} onClick={onClose} className="fixed inset-0 z-50 bg-bg" />;
+  return <canvas ref={ref} aria-hidden="true" className="pointer-events-none fixed inset-0 -z-10 opacity-100" />;
 }
