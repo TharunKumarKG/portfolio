@@ -39,5 +39,5 @@ export default function Matrix({ theme }: { theme: string }) {
     };
   }, [theme]);
 
-  return <canvas ref={ref} aria-hidden="true" className="pointer-events-none fixed inset-0 -z-10 opacity-100" />;
+  return <canvas ref={ref} aria-hidden="true" className="pointer-events-none fixed inset-0 -z-10 opacity-90" />;
 }
