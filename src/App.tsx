@@ -5,6 +5,7 @@ import { Award, Code2, Github, Linkedin, Mail, MessageCircle, Phone } from "luci
 import Stack from "./Stack";
 import Matrix from "./Matrix";
 import Languages from "./languages";
+import Welcome from "./Welcome";
 
 const ICONS = { GitHub: Github, LinkedIn: Linkedin, LeetCode: Code2 };
 
@@ -232,6 +233,7 @@ useEffect(() => {
         <a href="https://icons8.com" target="_blank" rel="noreferrer" className="underline">Icons by Icons8</a>
       </p>
       </footer>
+      <Welcome />
     </>
   );
 }
